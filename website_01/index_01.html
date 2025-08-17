@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Img Slider</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="slide">
+
+            <div class="item" style="background-image: url('./img/images.jpg');">
+                <div class="content">
+                    <div class="name">Switzerland</div>
+                    <div class="des">Lorem, ipsum dolor sit amet consectetur adipisicing elit.</div>
+                    <button>See More</button>
+                </div>
+            </div>
+
+            <div class="item" style="background-image: url('./img/images (1).jpg');">
+                <div class="content">
+                    <div class="name">Fieldset</div>
+                    <div class="des">Lorem, ipsum dolor sit amet consectetur adipisicing elit.</div>
+                    <button>See More</button>
+                </div>
+            </div>
+
+            <div class="item" style="background-image: url('./img/images (2).jpg');">
+                <div class="content">
+                    <div class="name">Iceland</div>
+                    <div class="des">Lorem, ipsum dolor sit amet consectetur adipisicing elit.</div>
+                    <button>See More</button>
+                </div>
+            </div>
+
+            <div class="item" style="background-image: url('./img/images (3).jpg');">
+                <div class="content">
+                    <div class="name">Australand</div>
+                    <div class="des">Lorem, ipsum dolor sit amet consectetur adipisicing elit.</div>
+                    <button>See More</button>
+                </div>
+            </div>
+
+            <div class="item" style="background-image: url('./img/image (4).jpg');">
+                <div class="content">
+                    <div class="name">Netherland</div>
+                    <div class="des">Lorem, ipsum dolor sit amet consectetur adipisicing elit.</div>
+                    <button>See More</button>
+                </div>
+            </div>
+
+            <div class="item" style="background-image: url('./img/images (5).jpg');">
+                <div class="content">
+                    <div class="name">Ireland</div>
+                    <div class="des">Lorem, ipsum dolor sit amet consectetur adipisicing elit.</div>
+                    <button>See More</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button id="prev">Prev</button>
+            <button id="next">Next</button>
+        </div>
+
+    </div>
+
+    <script>
+        let next = document.getElementById('next');
+        let prev = document.getElementById('prev');
+        let slide = document.querySelector('.slide');
+
+        function nextSlide() {
+            let items = document.querySelectorAll('.item');
+            slide.appendChild(items[0]);
+        }
+
+        function prevSlide() {
+            let items = document.querySelectorAll('.item');
+            slide.prepend(items[items.length - 1]);
+        }
+
+        next.addEventListener('click', nextSlide);
+        prev.addEventListener('click', prevSlide);
+
+        // Auto Slide every 4 seconds
+        setInterval(nextSlide, 4000);
+    </script>
+</body>
+
+</html>
